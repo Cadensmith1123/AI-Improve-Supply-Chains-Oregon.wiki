@@ -11,9 +11,9 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
   - CI/CD – policy and pipeline overview, who builds what and when, what runs where.
 
 ## Team Communication Standards (461 policy summary)
-- Primary channel: TBD
-- Response expectations: TBD
-- Meeting cadence: TBD
+- Primary channel: Discord
+- Response expectations: 48 Hours
+- Meeting cadence: Weekly on Tuesdays
 - Decision capture: [Decision Log (short design notes)](<Decision Log (short design notes)>) and/or [Architecture Decision Records (ADRs)](<Architecture Decision Records (ADRs)>)
 
 ## Coding Standards
