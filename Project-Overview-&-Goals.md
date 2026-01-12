@@ -13,7 +13,7 @@ They would like to understand how to answer the questions they have about routes
 - Small/Medium sized farms
 
 ### What success looks like
-- TBD
+- Understanding the methodology. 
 
 ## Short demo checklist
 - [ ] TBD
