@@ -6,10 +6,11 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
 ## One-page summary
 ### Problem
-- TBD
+They would like to understand how to answer the questions they have about routes, product mixes, and markets: what data they should collect and how they should analyze it.
 
 ### Who benefits
-- TBD
+- Local Food Trade Networks
+- Small/Medium sized farms
 
 ### What success looks like
 - TBD
