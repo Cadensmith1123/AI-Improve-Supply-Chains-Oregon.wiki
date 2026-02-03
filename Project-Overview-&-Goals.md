@@ -11,9 +11,13 @@ They would like to understand how to answer the questions they have about routes
 ### Who benefits
 - Local Food Trade Networks
 - Small/Medium sized farms
+- Food Hubs
+- Anyone shipping agricultural products
 
 ### What success looks like
-- Understanding the methodology. 
+- Users can view profitability of a route
+- User can understand profit methodology
+- Users can store and retrieve info for later analysis
 
 ## Short demo checklist (MVP)
 ### User can enter
