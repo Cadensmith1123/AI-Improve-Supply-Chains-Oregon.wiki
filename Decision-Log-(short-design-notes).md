@@ -1,0 +1,28 @@
+_Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
+
+# Decision Log (short design notes)
+
+> Small entries with: the question, options, the choice, and why (date + owner). Prevents re-hashing old debates and shows your reasoning to graders.
+
+## Decision entries
+Use short entries so decisions are easy to audit and do not require re-hashing.
+
+### Template
+- **Date:** YYYY-MM-DD
+- **Owner:** @name
+- **Question:** TBD
+- **Options considered:** A) TBD, B) TBD, C) TBD
+- **Decision:** TBD
+- **Why:** TBD
+- **Consequences:** TBD
+
+### Entries
+- **Date:** 2026-02-03
+  - **Owner:** David Foster
+  - **Question:** Should Supply and Demand tables and profit share logic be ignored? 
+  - **Options considered:** A)Yes: More simple design to start, B) No: Front end logic will be ready for profit share and optimization later
+  - **Decision:** A) Yes
+  - **Why:** Project has been moving slow so keep it simple to begin with and move onto more complex logic later
+  - **Consequences:** Supply and demand logic will need to be added when further along in the project. This will require editing procs and functions. 
+
+# Weekly Updates (starting from 02/03/2026):
