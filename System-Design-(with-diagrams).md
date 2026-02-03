@@ -40,6 +40,11 @@ UI1 --> UI2
 API -->UI2
 API --> DB[MySQL Database]
 ```
+### Initial Demo Data Entry Front End
+Available [Here](Opliva.com/test)
+
+### Initial Demo Manifest Adjustment Front End
+Available [Here](https://opliva.com/test/manifest_adjust)
 
 ## Key assumptions
 - TBD
