@@ -5,7 +5,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 ## Purpose
 Document ERD-level entities, migration strategy, and seed data.
 
-## Entities
+## Data DB Entities
 - locations: Holds addresses of relevant locations 
   - location_id
   - name
@@ -33,6 +33,7 @@ Document ERD-level entities, migration strategy, and seed data.
   - mpg
   - depreciation_per_mile
   - annual_insurance_cost
+  - annual_maintenance_cost
   - max_weight_lbs
   - max_volume_cubic_ft
   - storage_capability
