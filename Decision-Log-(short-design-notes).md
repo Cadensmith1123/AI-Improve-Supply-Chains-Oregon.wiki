@@ -25,4 +25,12 @@ Use short entries so decisions are easy to audit and do not require re-hashing.
   - **Why:** Project has been moving slow so keep it simple to begin with and move onto more complex logic later
   - **Consequences:** Supply and demand logic will need to be added when further along in the project. This will require editing procs and functions. 
 
+- **Date:** 2026-02-03
+- **Owner:** Jim Cupples
+- **Question:** Should we focus on manifest adjustment or multi tenancy next
+- **Options considered:** A) manifest adjustment B) multi tenancy
+- **Decision:** B
+- **Why:** Multi tenancy will allow us to get a practical MVP done before working on extra features
+- **Consequences:** manifest adjustment may not be done this term
+
 # Weekly Updates (starting from 02/03/2026):
