@@ -50,7 +50,7 @@ UI2 --> CSV[CSV Export]
 
 ```
 ### Initial Demo Data Entry Front End
-Available [Here](https://Opliva.com/test)
+Available [Here](https://opliva.com/test)
 
 ### Initial Demo Manifest Adjustment Front End (Backlogged)
 Available [Here](https://opliva.com/test/manifest_adjust)
