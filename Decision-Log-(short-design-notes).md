@@ -33,4 +33,10 @@ Use short entries so decisions are easy to audit and do not require re-hashing.
   - **Why:** Multi tenancy will allow us to get a practical MVP done before working on extra features
   - **Consequences:** manifest adjustment may not be done this term
 
-# Weekly Updates (starting from 02/03/2026):
+- **Date:** 2026-2-13
+  - **Owner:** David Foster
+  - **Question:** How should tenancy be handled
+  - **Options considered:** A) Single database with tennant_id, B) Multi-database C) Single database with tennant_id and external auth
+  - **Decision:** C
+  - **Why:** Single database is easier to manage and migrate with many users with a small amount of data each, external auth allows us to maintain separation between PII and logical data better securing data. 
+  - **Consequences:** Major refactor of code base, SCHEMA, functions, procedures. However DB test suite should easily find any errors. 
