@@ -1,11 +1,11 @@
 _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
-# Data Model & Schemas
+# Data Model & Schemas Business Layer
 
 ## Purpose
 Document ERD-level entities, migration strategy, and seed data.
 
-## Data DB Entities
+## Data DB Entities Business Layer
 - locations: Holds addresses of relevant locations 
   - location_id
   - name
@@ -227,5 +227,38 @@ On successful execution, the procedure returns:
 - `SUCCESS: Synthetic Data Generated`
 
 This confirms that all seed data has been inserted correctly and the database is ready for scenario modeling.
+
+# Data Model & Schemas Authentication Layer
+
+## Purpose
+Document ERD-level entities.
+
+## Data DB Entities Business Layer
+
+- Tenants: Holds tenant_id for access limitations
+  - tenant_id
+  - name
+  - created_at
+
+- Users: Holds individual user data within tenants
+  - user_id
+  - username
+  - email
+  - password_hash
+  - role (for futureproofing and use in access restriction later)
+  - is_active (for futureproofing and use in access restriction later)
+  - created_at
+  - updated_at
+
+## Relationships (ERD notes)
+- TBD
+
+## Migrations strategy
+- Tool: TBD
+- Rules: TBD
+
+## Seed data
+### No Seed data for this table currently. 
+
 
 
