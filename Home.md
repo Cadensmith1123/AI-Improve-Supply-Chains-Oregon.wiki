@@ -4,7 +4,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 This wiki is the **single source of truth** for the project. Keep this Home page current; everything else hangs off it.
 
 
-## REQUIRED: Must-have wiki pages (if applicable to your project)
+## REQUIRED: Must-have wiki pages 
 - [Project Overview & Goals](<Project Overview & Goals>)
   - A one-page summary of the problem, who benefits, and what “success” looks like (a short demo checklist works well). This anchors the team and gives graders a clear lens for evaluation.
 - [Team Standards for Development](<Team Standards for Development>)
