@@ -17,7 +17,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 - Decision capture: [Decision Log (short design notes)](<Decision Log (short design notes)>) and/or [Architecture Decision Records (ADRs)](<Architecture Decision Records (ADRs)>)
 
 ## Coding Standards
-- Languages & style guides: TBD
+- Languages: Flask, Python, SQL
 - Formatting: TBD
 - Linting: TBD
 - Commenting & documentation: TBD
@@ -58,10 +58,10 @@ TBD
   - [ ] Release notes updated
 
 ## Coding Review
-- PR required: TBD
-- Required approvals: TBD
+- PR required: Yes
+- Required approvals: 1
 - Review checklist: correctness, tests, security, maintainability
-- When pair-programming is used: TBD
+- When pair-programming is used: On Request
 
 ## CI/CD
 - Pipeline triggers: TBD
