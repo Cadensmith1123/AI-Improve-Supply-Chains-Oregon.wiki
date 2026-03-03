@@ -2,14 +2,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
 # Start Here
 This wiki is the **single source of truth** for the project. Keep this Home page current; everything else hangs off it.
-<table>
-  <tr>
-  
-    <td align="right">
-      <img src="Wiki-Scholars.png" alt="Wiki Scholars" width="1000">
-    </td>
-  </tr>
-</table>
+
 
 ## REQUIRED: Must-have wiki pages (if applicable to your project)
 - [Project Overview & Goals](<Project Overview & Goals>)
