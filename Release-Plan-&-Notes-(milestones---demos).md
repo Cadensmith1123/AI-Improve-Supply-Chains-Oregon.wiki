@@ -10,8 +10,8 @@ Alpha Up and Ready
 - Working alpha so we can collect feedback from project sponsors and mentors.
 
 **How to try it**
-1. TBD
-2. TBD
+1. Go to the URL: https://food.opliva.com/login
+
 
 **Known issues**
 - TBD
