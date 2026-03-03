@@ -6,9 +6,9 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
 ## Condensed requirements
 ### Functional requirements
-1. TBD
-2. TBD
-3. TBD
+1. Route Cost/Profit Calcuation
+2. Multi-Tenancy login
+3. Route Map Visualization
 
 ### Non-functional requirements (metrics)
 - Responsiveness: TBD
@@ -17,8 +17,8 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 - Security baseline: TBD
 
 ## Key user stories
-- As a **TBD**, I want **TBD**, so that **TBD**.
-- As a **TBD**, I want **TBD**, so that **TBD**.
+- As a Small Farm Owner, I want to see the profitability of growing a new product, so that I can keep my farm profitable and sustainable.
+- As a distributor, I want to calculate costs associated with a route, so that I can make decisions about which pickups to make and best way to travel.
 
 ## Scope
 ### In-scope (this term)
