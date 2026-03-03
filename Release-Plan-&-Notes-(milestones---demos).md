@@ -5,9 +5,9 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 > For each milestone: what’s new, how to try it, and known issues. Helps you plan demos, communicate change, and track progress over the term.
 
 ## Milestones
-### Milestone 1 — TBD (Target: YYYY-MM-DD)
-**What’s new**
-- TBD
+### Milestone 1 — TBD (Target: 2026-03-03)
+Alpha Up and Ready
+- Working alpha so we can collect feedback from project sponsors and mentors.
 
 **How to try it**
 1. TBD
