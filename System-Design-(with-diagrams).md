@@ -1,63 +1,149 @@
-_Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
+_Owner: David Foster| Last updated: 2026-03-04 | Status: Draft_
 
-# System Design (with diagrams)
+# System Design: Logistics & Financial Modeling Platform
 
-> The big picture: main parts, how they talk, data flow, key assumptions, and links to important resources (Design Doc). Builds a shared mental model so teammates and reviewers can follow your design.
+## 1. Big Picture
+This system is a multi-tenant logistics and financial modeling platform designed for the Oregon Department of Agriculture. It enables food hubs and farms to model the profitability of delivery routes by accounting for complex variables like fuel, labor, and product margins.
 
-## Big picture
-### Components
-- Client/UI: Flask based web page used to interact with database
-- API/service(s): APIs are all created and managed in python. 
-- Data store(s): Data will be stored in one MySQL database. 
-- External dependencies: Flask, mysql.connector, .env for key management, Decimal used for correcting floating point errors. 
+The platform separates the **physical definition** of a route (stops, vehicles, drivers) from the **financial scenario** (costs, revenue, snapshots), allowing users to perform "what-if" analysis on their supply chains without altering master data.
 
-### Data flow
-1. User authenticates through authentication API and DB
-2. User redirected to data entry and basic analysis
-2. User enters route data at data entry UI and sees basic profit information
-  - User at minimum enters: Start location, End location, Total Revenue, gas mileage 
-  - User can optionally enter: 
-    - Driver (with wages), Load time, Unload time, Fuel cost, Depreciation, Insurance (yearly)
-    - Products rows (if manifest adjuster is to be used) including: Number of handling units, Number of products per handling unit, Revenue per item, Handling unit weight, Handling unit volume.
-2. User can see rough profit information 
-4. User can save a specific scenario and output a CSV overview of this scenario. 
+---
 
-## Diagram
-Use a simple diagram that communicates the main parts and how they talk.
+## 2. Architecture Overview
+The application follows a **Layered Architecture** using Python/Flask. It strictly enforces **Multi-tenancy** at the application code level before queries reach the database.
+
+### High-Level Layers
+* **Presentation Layer (Flask Blueprints)**: Handles HTTP requests, HTML rendering (Jinja2), and API responses.
+* **Business Logic Layer (logic.py)**: Pure Python functions responsible for financial calculations (COGS, depreciation, margins) and data validation.
+* **Data Access Layer (access_db.py)**: Orchestrates data retrieval and "enrichment" (merging raw DB rows with calculated metrics).
+* **Tenant Security Layer**: Wrappers that inject the authenticated Tenant ID into every database operation.
+* **Database Layer (MySQL)**: Stores data and executes logic via constraints and triggers.
+
+---
+
+## 3. Key Components
+
+### A. Authentication & Authorization
+* **Mechanism**: JWT (JSON Web Tokens) stored in HTTP-only cookies.
+* **Middleware**: Intercepts every request to decode the JWT and extract the `user_id` and `tenant_id`, storing them in Flask's global context (`g`).
+* **Isolation**: If a token is invalid or missing, the request is rejected before reaching any business logic.
+
+### B. The Application Core
+* **Blueprints**: The app is modularized by domain (routes, assets, products).
+* **Logic Engine**: 
+    * Calculates **Trip Costs**: Fuel (MPG/Distance), Labor (Drive vs. Load time), and Maintenance.
+    * Calculates **Asset Costs**: Depreciation (Straight-line based on mileage) and Insurance allocation.
+* **Enrichment**: Raw database rows are "enriched" with these calculated fields before being sent to the frontend.
+
+### C. Database Interaction
+* **Connection Pooling**: Uses `mysql.connector.pooling` to manage connections efficiently.
+* **Scoped Access**: The system does not run raw SQL in the frontend. It uses "Scoped" functions that mandate the presence of `g.tenant_id`.
+* **Inventory Automation**: Database triggers manage real-time inventory levels by adjusting supply and demand quantities whenever a manifest item is created or updated.
+
+
+
+---
+
+## 4. Data Flow
+
+### Request Lifecycle
+1.  **User Action**: User submits a form to create a new Route.
+2.  **Middleware**: Validates JWT and sets `g.tenant_id`.
+3.  **Controller**: Receives data, validates integrity via `logic.py`, and initiates the database call.
+4.  **Tenant Enforcement**: The security layer retrieves `g.tenant_id`. If missing, it raises a `RuntimeError` to prevent data leakage.
+5.  **Database**: Executes the `INSERT` using the provided Tenant ID.
+
+### Financial Calculation Flow
+When viewing a route, the system performs **Read-Time Aggregation**:
+* Fetch Route Header and Manifest Items from DB.
+* Fetch Vehicle details (MPG, Purchase Price).
+* **Logic Layer** calculates:
+    * $Depreciation = (Price - Salvage) / Life * TripMiles$.
+    * $Labor = (DriveTime * Wage) + (LoadTime * Wage)$.
+    * $COGS = \sum(Item Cost * Qty)$.
+* Merge calculated values and render UI.
+
+---
+
+## 5. System Diagram
 
 ```mermaid
-flowchart LR
-  User --> UI1
+graph TD
+    %% ==========================================
+    %% 1. AUTHENTICATION (Disconnected)
+    %% ==========================================
+    subgraph Auth_System ["Auth System"]
+        User((User))
+        AuthBP[Auth Blueprint]
+        TokenMgr[Token Manager]
+        
+        User -->|Login| AuthBP
+        AuthBP -->|Mint JWT| TokenMgr
+        TokenMgr -.->|Return Token| User
+    end
 
-subgraph Frontend
-  UI1[Authentication Front End]
-  UI2[Data Entry and Basic analysis]
-end 
+    %% ==========================================
+    %% 2. FLASK APPLICATION SERVER
+    %% ==========================================
+    subgraph Flask_App ["Flask Application"]
+        style Flask_App fill:#e3f2fd,stroke:#1565c0
+        
+        Browser((Browser))
+        Middleware[Middleware: Injects Tenant ID]
 
-UI1 --> API1[Authentication API]
-API1 --> UI2
-API1 --> DB1[Auth DB]
-DB1 --> API1
+        %% --- PRESENTATION LAYER ---
+        subgraph Presentation ["Presentation Layer"]
+            style Presentation fill:#ffffff,stroke:#90caf9
+            Blueprints[Blueprints]
+            Templates[Jinja2 Templates]
+        end
 
-UI2 --> API3[Map API]
-API3 --> UI2
-API2[Data API] --> UI2
-UI2 --> API2
-API2[Data API] --> DB2[Data DB]
-DB2[Data DB] --> API2
+        %% --- SERVICE LAYER ---
+        subgraph Service ["Service & Model Layer"]
+            style Service fill:#fff3e0,stroke:#ffcc80
+            AccessDB[access_db.py: The Bridge]
+            Logic[logic.py: Math & Validation]
+        end
+        
+        %% Internal Flask Flows
+        Browser -->|1. HTTP Request| Middleware
+        Middleware -->|2. Pass Request| Blueprints
+        Blueprints -->|Render| Templates
+        
+        Blueprints -->|3. Get/Save Data| AccessDB
+        AccessDB -->|4. Calculate Costs| Logic
+    end
 
-UI2 --> CSV[CSV Export]
+    %% ==========================================
+    %% 3. DATABASE INTERFACE
+    %% ==========================================
+    subgraph DB_Package ["Database Package (db/)"]
+        style DB_Package fill:#f5f5f5,stroke:#9e9e9e
+        
+        ScenarioMgr[scenario_management.py]
+        
+        subgraph Security ["Tenant Security Layer"]
+            Scoped[scoped_read/write.py: Enforces Tenant ID]
+        end
+    end
+
+    subgraph Storage ["Storage"]
+        MySQL[(MySQL Database)]
+    end
+
+    %% Cross-Boundary Flows
+    AccessDB -->|5. Complex Tx| ScenarioMgr
+    AccessDB -->|6. Simple CRUD| Scoped
+    ScenarioMgr -->|Reuse| Scoped
+    
+    Scoped -->|7. Secure SQL| MySQL
 
 ```
-### Initial Demo Data Entry Front End
-Available [Here](https://opliva.com/test)
 
-### Initial Demo Manifest Adjustment Front End (Backlogged)
-Available [Here](https://opliva.com/test/manifest_adjust)
+## 6. Security & Isolation Model
+The system employs a **Shared Database, Shared Schema** multi-tenancy model.
 
-## Key assumptions
-- TBD
-- TBD
-
-
+* **Row-Level Security**: Every business table includes a `tenant_id` column to partition data.
+* **Application-Level Enforcement**: The tenant security layer acts as a firewall. It is impossible to execute a database function from the frontend without passing through a "scoped" function that mandates an authenticated `tenant_id`.
+* **Data Integrity**: Inventory triggers ensure that manifest changes are reflected accurately across supply and demand tables, preventing over-allocation of local food resources.
 
