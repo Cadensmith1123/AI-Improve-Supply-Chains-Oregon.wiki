@@ -29,8 +29,10 @@ The application follows a **Layered Architecture** using Python/Flask. It strict
 ### B. The Application Core
 * **Blueprints**: The app is modularized by domain (routes, assets, products).
 * **Logic Engine**: 
-    * Calculates **Trip Costs**: Fuel (MPG/Distance), Labor (Drive vs. Load time), and Maintenance.
-    * Calculates **Asset Costs**: Depreciation and Insurance.
+    * Calculates **Trip Costs**: Fuel (MPG/Distance), Labor (Drive vs. Load time).
+    * Calculates **Asset Costs**: Depreciation, Insurance, and Maintenance for the current trip.
+    * Calculates **Revenue**: Line Totals, Line COGS, Totals
+    * Calculates **Metrics**: Line Weight, Line Volume, Totals
 * **Enrichment**: Raw database rows are "enriched" with these calculated fields before being sent to the frontend or to the snapshots on the backend.
 
 ### C. Database Interaction
