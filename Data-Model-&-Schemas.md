@@ -21,7 +21,7 @@ Document ERD-level entities, migration strategy, and seed data.
   - avg_load_minutes
   - avg_unload_minutes
 
-- demand
+- demand (ignored for MVP, used in optimization)
   - tenant_id
   - demand_id
   - location_id
