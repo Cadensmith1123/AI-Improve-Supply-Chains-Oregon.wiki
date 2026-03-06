@@ -14,9 +14,9 @@ Alpha Up and Ready
 
 
 **Known issues**
-- TBD
+- None
 
-### Milestone 2 — TBD (Target: YYYY-MM-DD)
+### Milestone 2 — TBD (waiting on sponsor input) (Target: YYYY-MM-DD)
 **What’s new**
 - TBD
 
@@ -28,7 +28,7 @@ Alpha Up and Ready
 - TBD
 
 ## Demo readiness checklist (per milestone)
-- [ ] Tests passing
-- [ ] Demo script updated: [Demo Scripts](<Demo Scripts>)
-- [ ] Release notes updated: [Release Notes / Changelog](<Release Notes - Changelog>)
+- [X] Tests passing
+- [X] Demo script updated: [Demo Scripts](<Demo Scripts>)
+- [X] Release notes updated: [Release Notes / Changelog](<Release Notes - Changelog>)
 
