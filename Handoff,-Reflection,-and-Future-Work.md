@@ -6,6 +6,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
 ## Limits of the current build
 - No optimization flow as originally required, this was backlogged by project sponsor.
+- Currently distance is calculated each time and could be snapshotted in the database as well. 
 
 ## If we had two more weeks
 - Work on optimization flow and manifest adjustment flow.
