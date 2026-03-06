@@ -21,16 +21,16 @@ They would like to understand how to answer the questions they have about routes
 
 ## Short demo checklist (MVP)
 ### User can enter
-- [ ] Start Location
-- [ ] End Location
-- [ ] Total Revenue
-- [ ] MPG
+- [x] Start Location
+- [x] End Location
+- [x] Total Revenue
+- [x] MPG
 ### User can optionally enter
-- [ ] Product Lines (with revenue, cost and unit/handling unit logic)  
-- [ ] Driver (With wages for both loading/unloading and driving)
-- [ ] Vehicle (With gas milage and weight/volume capacity, depreciation, and insurance)
+- [x] Product Lines (with revenue, cost and unit/handling unit logic)  
+- [x] Driver (With wages for both loading/unloading and driving)
+- [x] Vehicle (With gas milage and weight/volume capacity, depreciation, and insurance)
 ### System will provide user with
-- [ ] Total Profit after calculating all costs and revenue (either using total revenue or line item revenue if per product info is added)
-- [ ] CSV export of all relevant entered info and how calculations were made. 
+- [x] Total Profit after calculating all costs and revenue (either using total revenue or line item revenue if per product info is added)
+- [x] CSV export of all relevant entered info and how calculations were made. 
 
 
