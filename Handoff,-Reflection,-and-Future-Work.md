@@ -8,6 +8,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 - No optimization flow as originally required, this was backlogged by project sponsor.
 - Currently distance is calculated each time and could be snapshotted in the database as well. 
 - Create_route in access_db is currently recreating a temp header to pass to _calculate_vehicle_costs which then passes that header to get_trip_length this could be streamlined.
+- Strengthen and standardize the data structures used to pass data between functions, blueprints, and procedures. Make standard data structures for each table (similar to header in access_db)
 
 ## If we had two more weeks
 - Work on optimization flow and manifest adjustment flow.
