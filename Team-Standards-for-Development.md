@@ -20,8 +20,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 - Languages: Flask, Python, SQL
 - Formatting: TBD
 - Linting: TBD
-- Commenting & documentation: TBD
-- Static analysis: TBD
+
 
 ## Testing Plan & How to Run Tests
 ### What we test
@@ -29,10 +28,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 - Integration tests: TBD
 - Manual checks / smoke tests: TBD
 
-### Test data
-- Seed data strategy: TBD
-- Fixtures strategy: TBD
-- Sensitive data policy: TBD
+
 
 ### How to run tests
 ```bash
