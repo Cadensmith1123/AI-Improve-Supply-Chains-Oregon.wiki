@@ -30,17 +30,9 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
 
 
-### How to run tests
-```bash
-# unit
-TBD
 
-# integration
-TBD
 
-# full suite
-TBD
-```
+
 
 ## Branching & Release
 - Branch model (e.g., trunk-based or GitFlow): TBD
@@ -58,10 +50,4 @@ TBD
 - Required approvals: 1
 - Review checklist: correctness, tests, security, maintainability
 - When pair-programming is used: On Request
-
-## CI/CD
-- Pipeline triggers: TBD
-- Stages: build → lint → test → package → deploy (if any)
-- Environments: dev/staging/prod (if any)
-- Ownership: TBD
 
