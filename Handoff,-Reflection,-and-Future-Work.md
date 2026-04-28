@@ -9,6 +9,7 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 - Currently distance is calculated each time and could be snapshotted in the database as well. 
 - Create_route in access_db is currently recreating a temp header to pass to _calculate_vehicle_costs which then passes that header to get_trip_length this could be streamlined.
 - Strengthen and standardize the data structures used to pass data between functions, blueprints, and procedures. Make standard data structures for each table and switch from passing arguments between functions to passing objects. 
+- Current anon user flow creates its own database entry and could allow bots or users to store data on the database unrestricted. This should be depreciated after stakeholder testing
 
 ## If we had two more weeks
 - Work on optimization flow and manifest adjustment flow.
