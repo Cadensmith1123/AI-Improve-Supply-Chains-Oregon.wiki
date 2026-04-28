@@ -13,7 +13,6 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
 
 ## If we had two more weeks
 - Work on optimization flow and manifest adjustment flow.
-- Sponsor will have notes for us next term. 
 
 ## Tips for the next team
 - Start with: [Home](<Home>) and [Developer Setup & Project Conventions](<Developer Setup & Project Conventions>)
