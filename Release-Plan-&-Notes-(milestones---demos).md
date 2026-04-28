@@ -16,16 +16,24 @@ Alpha Up and Ready
 **Known issues**
 - None
 
-### Milestone 2 — TBD (waiting on sponsor input) (Target: YYYY-MM-DD)
+### Milestone 2 — TBD (waiting on sponsor input) (Target: 2026-04-28)
 **What’s new**
-- TBD
-
+- Users can try the application before creating an account and later upgrade to persistent account
+- Users can update their password with an authenticator application
 **How to try it**
-1. TBD
-2. TBD
+1. [visit web app](food.opliva.com)
+2. Click: try without an account 
+3. Click: the banner link to upgrade account (pending)
+4. Enter user info (username, password, email)
+5. Setup authenticator app for password recovery
+6. Logout
+7. Click: Forgot Password?
+8. Enter username and authenticator code
+9. Enter new password
+10. Login with new password 
 
 **Known issues**
-- TBD
+- If user logs into account and has a current valid anon recovery cookie when the logged in JWT expires they will fall back to the anon account. No data loss but strange UI function in this edge case. 
 
 ## Demo readiness checklist (per milestone)
 - [X] Tests passing
