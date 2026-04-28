@@ -33,8 +33,8 @@ They would like to understand how to answer the questions they have about routes
 - [x] Total Profit after calculating all costs and revenue (either using total revenue or line item revenue if per product info is added)
 - [x] CSV export of all relevant entered info and how calculations were made. 
 ### User can
-- [] Try the system without creating an account and upgrade the trial account to persistent account at any time. 
+- [ ] Try the system without creating an account and upgrade the trial account to persistent account at any time. 
 - [x] can change their password using an authenticator application
-- [] login with email or username and password
+- [ ] login with email or username and password
 
 
