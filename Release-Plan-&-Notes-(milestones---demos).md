@@ -33,7 +33,7 @@ Alpha Up and Ready
 10. Login with new password 
 
 **Known issues**
-- If user logs into account and has a current valid anon recovery cookie when the logged in JWT expires they will fall back to the anon account. No data loss but strange UI function in this edge case. 
+- If user logs into different account with active recovery cookie, then stays logged in more than 1 hour (JWT expiration time) JWT will be issued for the temp account instead of the logged in account. No data loss but could be awkward for the user.
 
 ## Demo readiness checklist (per milestone)
 - [X] Tests passing
