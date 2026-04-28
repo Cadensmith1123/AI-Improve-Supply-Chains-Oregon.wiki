@@ -49,10 +49,18 @@ Use short entries so decisions are easy to audit and do not require re-hashing.
   - **Why:** option A would cause problems when migrating or handing off the project and option C is unreliable
   - **Consequences:** If a user loses their phone they are likely locked out. This also requires one new dependency and new data in the users table. 
 
-- **Date:** 2026-02-03
+- **Date:** 2026-04-21
   - **Owner:** David Foster
   - **Question:** For non logged in users (session users) should their authentication lapse and their data be cleared in a specified time frame or should the database only clear their data if they have been inactive for longer than 7 days. 
   - **Options considered:** A)Mint a JWT that lasts for 7 days at the end of that period they are locked out no matter when they were last active B) Maintain the account for 7 days after last active session. 
   - **Decision:** B
   - **Why:** Sponsor preference.
   - **Consequences:** Users may stay in session mode for too long increasing the amount of data they can lose if a cookie is deleted. This will require implementing a "last_active" column in the user database and minting a "recovery cookie" to facilitate the reminting of a JWT. 
+
+- **Date:** 2026-04-28
+  - **Owner:** David Foster
+  - **Question:** If a user logs into a different account while they have an active anon recovery cookie what should happen? 
+  - **Options considered:** A)Delete the anon recovery token  B)keep the anon recovery token
+  - **Decision:** B
+  - **Why:** We would like to err on the side of strange UI behavior over data loss.
+  - **Consequences:** If a user logs into a different account while they have an active recovery token if a JWT is reissued for their session they will be redirected to the temp account associated with the recovery token not their logged in account. 
