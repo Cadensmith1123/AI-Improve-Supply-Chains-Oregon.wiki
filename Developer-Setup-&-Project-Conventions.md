@@ -49,6 +49,8 @@ python app.py (or gunicorn)
   - AUTH_DB_USER
   - AUTH_DB_PASSWORD
   - AUTH_DB_NAME
+  
+  - ANON_RECOVERY_TTL_SECONDS: How long anon users recovery cookie is valid between issuance
 
   - MAPBOX_TOKEN
 
