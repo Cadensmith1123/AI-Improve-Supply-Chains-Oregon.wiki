@@ -20,6 +20,10 @@ _Owner: TBD | Last updated: 2026-01-09 | Status: Draft_
   - flask
   - python-dotenv
   - mysql-connector-python
+  - gunicorn
+  - pyotp
+  - itsdangerous
+  - qrcode[pil]
 
 ## Clone and setup
 ```bash
